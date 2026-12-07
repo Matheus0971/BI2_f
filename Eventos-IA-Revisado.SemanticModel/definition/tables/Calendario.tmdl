@@ -1,0 +1,96 @@
+table Calendario
+	lineageTag: 2059d870-2cc1-51e1-930c-2beadb11ffdc
+	dataCategory: Time
+
+	column Data
+		dataType: dateTime
+		isKey
+		formatString: dd/MM/yyyy
+		lineageTag: d0520817-88e4-5636-832d-d6356a0fa234
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		lineageTag: 3b4de290-1e69-5ee1-8eb8-6944dcdfe403
+		summarizeBy: none
+		sourceColumn: Ano
+
+	column Trimestre
+		dataType: string
+		lineageTag: 2b4fa15a-201d-55cc-90a9-f44565d8fc34
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+	column NumeroMes
+		dataType: int64
+		isHidden
+		lineageTag: c665beb2-5e3e-5c3c-a771-cbe7dc35d73c
+		summarizeBy: none
+		sourceColumn: NumeroMes
+
+	column Mês
+		dataType: string
+		lineageTag: 1810038f-fe3e-5c39-a035-c4f339618b87
+		summarizeBy: none
+		sourceColumn: Mês
+		sortByColumn: NumeroMes
+
+	column AnoMes
+		dataType: int64
+		isHidden
+		lineageTag: a6de8bf5-0ede-55c1-8abb-a83bfb281b51
+		summarizeBy: none
+		sourceColumn: AnoMes
+
+	column 'Mês e ano'
+		dataType: string
+		lineageTag: 338a3436-5dd7-5be6-844c-0935fa2fb82f
+		summarizeBy: none
+		sourceColumn: Mês e ano
+		sortByColumn: AnoMes
+
+	column Dia
+		dataType: int64
+		lineageTag: 1fa7e4d6-ca29-51ff-8fd5-d87bb1139197
+		summarizeBy: none
+		sourceColumn: Dia
+
+	column OrdemDia
+		dataType: int64
+		isHidden
+		lineageTag: cdb296ff-4fd5-5d5f-8105-76997958e126
+		summarizeBy: none
+		sourceColumn: OrdemDia
+
+	column 'Dia da semana'
+		dataType: string
+		lineageTag: da71dabe-cd3a-5077-8580-76c148c7d1c1
+		summarizeBy: none
+		sourceColumn: Dia da semana
+		sortByColumn: OrdemDia
+
+	partition Calendario = m
+		mode: import
+		source =
+				let
+				    Datas = BaseEventos[date],
+				    Inicio = Date.StartOfYear(List.Min(Datas)),
+				    Fim = Date.EndOfYear(List.Max(Datas)),
+				    Base = Table.FromColumns({List.Dates(Inicio, Duration.Days(Fim - Inicio) + 1, #duration(1,0,0,0))}, type table [Data=date]),
+				    C0 = Table.AddColumn(Base, "Ano", each Date.Year([Data]), Int64.Type),
+				    C1 = Table.AddColumn(C0, "Trimestre", each "T" & Text.From(Date.QuarterOfYear([Data])), type text),
+				    C2 = Table.AddColumn(C1, "NumeroMes", each Date.Month([Data]), Int64.Type),
+				    C3 = Table.AddColumn(C2, "Mês", each Date.MonthName([Data], "pt-BR"), type text),
+				    C4 = Table.AddColumn(C3, "AnoMes", each [Ano] * 100 + [NumeroMes], Int64.Type),
+				    C5 = Table.AddColumn(C4, "Mês e ano", each Date.ToText([Data], [Format="MMM/yy", Culture="pt-BR"]), type text),
+				    C6 = Table.AddColumn(C5, "Dia", each Date.Day([Data]), Int64.Type),
+				    C7 = Table.AddColumn(C6, "OrdemDia", each Date.DayOfWeek([Data], Day.Monday) + 1, Int64.Type),
+				    C8 = Table.AddColumn(C7, "Dia da semana", each Date.DayOfWeekName([Data], "pt-BR"), type text)
+				in
+				    C8
+
+	annotation PBI_ResultType = Table
+

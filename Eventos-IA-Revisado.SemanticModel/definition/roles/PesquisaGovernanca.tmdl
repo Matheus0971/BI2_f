@@ -1,0 +1,7 @@
+role PesquisaGovernanca
+	modelPermission: read
+
+	tablePermission DimNatureza = DimNatureza[Código] IN {"research", "policy", "report"}
+
+	annotation PBI_Id = daa91686f199494bba9fc552a8d3c7ea
+

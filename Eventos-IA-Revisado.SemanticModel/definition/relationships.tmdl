@@ -1,0 +1,20 @@
+relationship efea2dd8-e2a5-59c2-bfbe-1dd0ba3f0aa7
+	fromColumn: FatoRegistros.NaturezaID
+	toColumn: DimNatureza.NaturezaID
+
+relationship 570a91e5-f69c-5af7-98de-65b13c49bde2
+	fromColumn: FatoRegistros.SeveridadeID
+	toColumn: DimSeveridade.SeveridadeID
+
+relationship 17d406e6-4c70-5bbd-a9f9-1292f49ac52c
+	fromColumn: FatoRegistros.RegiaoID
+	toColumn: DimRegiao.RegiaoID
+
+relationship 434ee367-938d-5895-9015-aac58d45de89
+	fromColumn: FatoRegistros.AtaqueID
+	toColumn: DimAtaque.AtaqueID
+
+relationship 6e52fa6c-2316-5c52-a315-cd81c61fdc42
+	fromColumn: FatoRegistros.Data
+	toColumn: Calendario.Data
+

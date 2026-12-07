@@ -1,0 +1,334 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "e3cc4754948f3e11c2be",
+  "position": {
+    "x": 16.222241081784492,
+    "y": 268.82570935528588,
+    "z": 7,
+    "height": 242,
+    "width": 1248,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FatoRegistros"
+                    }
+                  },
+                  "Property": "Data"
+                }
+              },
+              "queryRef": "FatoRegistros.Data",
+              "nativeQueryRef": "Data",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FatoRegistros"
+                    }
+                  },
+                  "Property": "Título"
+                }
+              },
+              "queryRef": "FatoRegistros.Título",
+              "nativeQueryRef": "Título",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimNatureza"
+                    }
+                  },
+                  "Property": "Natureza"
+                }
+              },
+              "queryRef": "DimNatureza.Natureza",
+              "nativeQueryRef": "Natureza",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSeveridade"
+                    }
+                  },
+                  "Property": "Severidade"
+                }
+              },
+              "queryRef": "DimSeveridade.Severidade",
+              "nativeQueryRef": "Severidade",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FatoRegistros"
+                    }
+                  },
+                  "Property": "Confiança"
+                }
+              },
+              "queryRef": "FatoRegistros.Confiança",
+              "nativeQueryRef": "Confiança",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimAtaque"
+                    }
+                  },
+                  "Property": "Código"
+                }
+              },
+              "queryRef": "DimAtaque.Código",
+              "nativeQueryRef": "Código",
+              "active": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FatoRegistros"
+                  }
+                },
+                "Property": "Data"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#142F46'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E4EFF0'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Eventos do recorte'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#142F46'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "5b4a2732e31eb89e5408",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FatoRegistros"
+              }
+            },
+            "Property": "Data"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "93ccf306cb0f709c8d1b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FatoRegistros"
+              }
+            },
+            "Property": "Título"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "792a5fee3909c80f8080",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimNatureza"
+              }
+            },
+            "Property": "Natureza"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "6518569ccd20efd0c35d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimSeveridade"
+              }
+            },
+            "Property": "Severidade"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e8deaaf3680d17ced687",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FatoRegistros"
+              }
+            },
+            "Property": "Confiança"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "02c9f833c09aa160960d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimAtaque"
+              }
+            },
+            "Property": "Código"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

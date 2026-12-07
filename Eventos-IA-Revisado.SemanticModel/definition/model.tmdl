@@ -1,0 +1,28 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["CaminhoCSV", "BaseEventos", "FatoRegistros", "DimNatureza", "DimSeveridade", "DimRegiao", "DimAtaque", "Calendario", "Medidas"]
+
+ref table FatoRegistros
+ref table DimNatureza
+ref table DimSeveridade
+ref table DimRegiao
+ref table DimAtaque
+ref table Calendario
+ref table Medidas
+
+ref role RespostaOperacional
+ref role PesquisaGovernanca
+
+ref cultureInfo pt-BR
+

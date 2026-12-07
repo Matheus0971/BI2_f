@@ -1,0 +1,45 @@
+table DimSeveridade
+	lineageTag: 2479fcc9-af43-53f9-9a3c-634c2f3384cb
+
+	column SeveridadeID
+		dataType: int64
+		isHidden
+		lineageTag: 8cefdfb6-9250-5f73-a986-7a3811d8d9ea
+		summarizeBy: none
+		sourceColumn: SeveridadeID
+
+	column Código
+		dataType: string
+		lineageTag: 5ede4549-4452-58dd-ae85-cfa809ef5c4d
+		summarizeBy: none
+		sourceColumn: Código
+
+	column Severidade
+		dataType: string
+		lineageTag: e3d87a43-7303-5682-88ed-85c06fa6ba67
+		summarizeBy: none
+		sourceColumn: Severidade
+		sortByColumn: Ordem
+
+	column Ordem
+		dataType: int64
+		isHidden
+		lineageTag: 100cab60-c911-562d-b8e4-6a2857e7e742
+		summarizeBy: none
+		sourceColumn: Ordem
+
+	partition DimSeveridade = m
+		mode: import
+		source =
+				let
+				    Unicos = Table.Distinct(Table.SelectColumns(BaseEventos, {"severity"})),
+				    Ordenada = Table.Sort(Unicos, {{"severity", Order.Ascending}}),
+				    Chaves = Table.AddIndexColumn(Ordenada, "SeveridadeID", 1, 1, Int64.Type),
+				    Nomes = Table.RenameColumns(Chaves, {{"severity", "Código"}}),
+				    Rotulos = Table.AddColumn(Nomes, "Severidade", each if [Código] = "critical" then "Crítica" else if [Código] = "high" then "Alta" else if [Código] = "medium" then "Média" else if [Código] = "low" then "Baixa" else if [Código] = "info" then "Informativa" else [Código], type text),
+				    Final = Table.AddColumn(Rotulos, "Ordem", each let p = List.PositionOf({"critical", "high", "medium", "low", "info"}, [Código]) in if p < 0 then 6 else p + 1, Int64.Type)
+				in
+				    Final
+
+	annotation PBI_ResultType = Table
+

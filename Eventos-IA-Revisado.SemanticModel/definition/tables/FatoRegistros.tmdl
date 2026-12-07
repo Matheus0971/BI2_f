@@ -1,0 +1,170 @@
+table FatoRegistros
+	lineageTag: e60dce0a-7040-561a-9781-c689efd00779
+
+	column 'ID do registro'
+		dataType: string
+		lineageTag: 0a9c3f4a-0441-514c-8e5f-596e3677b6dc
+		summarizeBy: none
+		sourceColumn: ID do registro
+
+	column Data
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 24354f61-f869-5e36-8a22-d7eb2d3beeac
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Título
+		dataType: string
+		lineageTag: e22451ec-66cd-5c9a-89b9-60add43facf1
+		summarizeBy: none
+		sourceColumn: Título
+
+	column Confiança
+		dataType: string
+		lineageTag: ffde5811-2e45-56fb-95bf-f48306c1c8f7
+		summarizeBy: none
+		sourceColumn: Confiança
+
+	column 'Dano confirmado'
+		dataType: boolean
+		lineageTag: 0f32cf57-bea1-5b1a-a11f-b9a917206624
+		summarizeBy: none
+		sourceColumn: Dano confirmado
+
+	column 'Envolvimento da IA'
+		dataType: string
+		lineageTag: d99ee5a9-c0b0-5d41-99d1-77a8cb84cd87
+		summarizeBy: none
+		sourceColumn: Envolvimento da IA
+
+	column 'Evento de referência'
+		dataType: boolean
+		lineageTag: 64fa2668-c050-59d2-b5aa-2f1b0bfa8ed9
+		summarizeBy: none
+		sourceColumn: Evento de referência
+
+	column Resumo
+		dataType: string
+		lineageTag: 03a3ef34-f061-52ea-b2be-dfde988cbe57
+		summarizeBy: none
+		sourceColumn: Resumo
+
+	column Fontes
+		dataType: int64
+		lineageTag: 0c471d35-1ae8-5ed1-b920-8a14722c981d
+		summarizeBy: none
+		sourceColumn: Fontes
+
+	column 'Fonte primária'
+		dataType: string
+		lineageTag: a50fae9a-4bb7-5f5e-9723-b27ab71d6c75
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Fonte primária
+
+	column NaturezaID
+		dataType: int64
+		isHidden
+		lineageTag: a8c0e592-8ce1-5262-a69a-b2c511595725
+		summarizeBy: none
+		sourceColumn: NaturezaID
+
+	column SeveridadeID
+		dataType: int64
+		isHidden
+		lineageTag: 109e566e-3f14-504b-8e4b-1bd85af76828
+		summarizeBy: none
+		sourceColumn: SeveridadeID
+
+	column RegiaoID
+		dataType: int64
+		isHidden
+		lineageTag: 7bc4372d-ab99-520e-941d-d6ebf6d5d687
+		summarizeBy: none
+		sourceColumn: RegiaoID
+
+	column AtaqueID
+		dataType: int64
+		isHidden
+		lineageTag: 07d38bfe-7c46-57c8-8026-67a7ad80947f
+		summarizeBy: none
+		sourceColumn: AtaqueID
+
+	column IndicadorIncidente
+		dataType: int64
+		isHidden
+		lineageTag: 3b502b78-4eb0-5816-b4d7-f226f7e122c1
+		summarizeBy: none
+		sourceColumn: IndicadorIncidente
+
+	column IndicadorDano
+		dataType: int64
+		isHidden
+		lineageTag: bece22c1-4b17-5a72-8cc7-f2b36015c91b
+		summarizeBy: none
+		sourceColumn: IndicadorDano
+
+	column IndicadorSemTipo
+		dataType: int64
+		isHidden
+		lineageTag: 90ce5e4e-83a1-5750-a1fe-ff90a1a8bab4
+		summarizeBy: none
+		sourceColumn: IndicadorSemTipo
+
+	column IndicadorValidacao
+		dataType: int64
+		isHidden
+		lineageTag: 92881c54-3a36-57ff-85a8-9de35e3e812d
+		summarizeBy: none
+		sourceColumn: IndicadorValidacao
+
+	column 'Grupo inicial'
+		dataType: string
+		lineageTag: 71dfe954-3f69-59d5-a21e-bdb0ab06d631
+		summarizeBy: none
+		sourceColumn: Grupo inicial
+
+	column 'Situação do tipo'
+		dataType: string
+		lineageTag: f4751be4-8138-5eb9-9ccf-e59ac6f50e8c
+		summarizeBy: none
+		sourceColumn: Situação do tipo
+
+	column 'Situação da evidência'
+		dataType: string
+		lineageTag: aa84a599-f3eb-5223-9278-164fe8b5fde8
+		summarizeBy: none
+		sourceColumn: Situação da evidência
+
+	partition FatoRegistros = m
+		mode: import
+		source =
+				let
+				    Base = BaseEventos,
+				    J0 = Table.NestedJoin(Base, {"incident_kind"}, DimNatureza, {"Código"}, "Dim", JoinKind.LeftOuter),
+				    K0 = Table.ExpandTableColumn(J0, "Dim", {"NaturezaID"}, {"NaturezaID"}),
+				    J1 = Table.NestedJoin(K0, {"severity"}, DimSeveridade, {"Código"}, "Dim", JoinKind.LeftOuter),
+				    K1 = Table.ExpandTableColumn(J1, "Dim", {"SeveridadeID"}, {"SeveridadeID"}),
+				    J2 = Table.NestedJoin(K1, {"region"}, DimRegiao, {"Abrangência"}, "Dim", JoinKind.LeftOuter),
+				    K2 = Table.ExpandTableColumn(J2, "Dim", {"RegiaoID"}, {"RegiaoID"}),
+				    J3 = Table.NestedJoin(K2, {"attack_type_code", "attack_type_name"}, DimAtaque, {"Código", "Tipo de ataque"}, "Dim", JoinKind.LeftOuter),
+				    K3 = Table.ExpandTableColumn(J3, "Dim", {"AtaqueID"}, {"AtaqueID"}),
+				    A0 = Table.AddColumn(K3, "IndicadorIncidente", each if [incident_kind] = "incident" then 1 else 0, Int64.Type),
+				    A1 = Table.AddColumn(A0, "IndicadorDano", each if [IndicadorIncidente] = 1 and [real_harm_confirmed] = true then 1 else 0, Int64.Type),
+				    A2 = Table.AddColumn(A1, "IndicadorSemTipo", each if [IndicadorIncidente] = 1 and List.Contains({"OTHER", "Sem informação"}, [attack_type_code]) then 1 else 0, Int64.Type),
+				    A3 = Table.AddColumn(A2, "IndicadorValidacao", each if [IndicadorIncidente] = 1 and [confidence_level] <> "a" then 1 else 0, Int64.Type),
+				    Plano = #table(type table [ID=text, Grupo=text], Json.Document(Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.GZip))),
+				    Vinculo = Table.NestedJoin(A3, {"incident_id"}, Plano, {"ID"}, "Plano", JoinKind.LeftOuter),
+				    Grupo = Table.ExpandTableColumn(Vinculo, "Plano", {"Grupo"}, {"Grupo inicial"}),
+				    Tipo = Table.AddColumn(Grupo, "Situação do tipo", each if [IndicadorIncidente] = 0 then "Fora do escopo" else if [IndicadorSemTipo] = 1 then "A tipificar" else "Tipificado", type text),
+				    Evidencia = Table.AddColumn(Tipo, "Situação da evidência", each if [IndicadorIncidente] = 0 then "Fora do escopo" else if [IndicadorValidacao] = 1 then "A validar" else "Classe A", type text),
+				    Campos = Table.SelectColumns(Evidencia, {"incident_id", "date", "title", "confidence_level", "real_harm_confirmed", "ai_involvement", "is_landmark_event", "summary", "source_count", "primary_source_url", "NaturezaID", "SeveridadeID", "RegiaoID", "AtaqueID", "IndicadorIncidente", "IndicadorDano", "IndicadorSemTipo", "IndicadorValidacao", "Grupo inicial", "Situação do tipo", "Situação da evidência"}),
+				    Resultado = Table.RenameColumns(Campos, {{"incident_id", "ID do registro"}, {"date", "Data"}, {"title", "Título"}, {"confidence_level", "Confiança"}, {"real_harm_confirmed", "Dano confirmado"}, {"ai_involvement", "Envolvimento da IA"}, {"is_landmark_event", "Evento de referência"}, {"summary", "Resumo"}, {"source_count", "Fontes"}, {"primary_source_url", "Fonte primária"}})
+				in
+				    Resultado
+
+	annotation PBI_ResultType = Table
+

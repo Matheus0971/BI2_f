@@ -1,0 +1,35 @@
+table DimAtaque
+	lineageTag: 9c321968-4a67-5276-aa56-86ddf9034ad3
+
+	column AtaqueID
+		dataType: int64
+		isHidden
+		lineageTag: 8412e346-575c-5880-ac58-2e35129c833a
+		summarizeBy: none
+		sourceColumn: AtaqueID
+
+	column Código
+		dataType: string
+		lineageTag: 240a584b-131f-5744-8a1d-c8c696f12f93
+		summarizeBy: none
+		sourceColumn: Código
+
+	column 'Tipo de ataque'
+		dataType: string
+		lineageTag: 3d126fbe-00f3-5328-bade-ea19d1ac229a
+		summarizeBy: none
+		sourceColumn: Tipo de ataque
+
+	partition DimAtaque = m
+		mode: import
+		source =
+				let
+				    Unicos = Table.Distinct(Table.SelectColumns(BaseEventos, {"attack_type_code", "attack_type_name"})),
+				    Ordenada = Table.Sort(Unicos, {{"attack_type_code", Order.Ascending}, {"attack_type_name", Order.Ascending}}),
+				    Chaves = Table.AddIndexColumn(Ordenada, "AtaqueID", 1, 1, Int64.Type),
+				    Nomes = Table.RenameColumns(Chaves, {{"attack_type_code", "Código"}, {"attack_type_name", "Tipo de ataque"}})
+				in
+				    Nomes
+
+	annotation PBI_ResultType = Table
+

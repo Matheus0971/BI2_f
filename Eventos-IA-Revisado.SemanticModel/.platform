@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Eventos-IA-Revisado"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f79143d3-15b4-460a-af3e-6e42159ff34a"
+  }
+}

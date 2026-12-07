@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 340,
+            "y": 250
+          },
+          "nodeIndex": "FatoRegistros",
+          "nodeLineageTag": "e60dce0a-7040-561a-9781-c689efd00779",
+          "size": {
+            "height": 365,
+            "width": 225
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 20,
+            "y": 20
+          },
+          "nodeIndex": "Calendario",
+          "nodeLineageTag": "2059d870-2cc1-51e1-930c-2beadb11ffdc",
+          "size": {
+            "height": 275,
+            "width": 225
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 340,
+            "y": 20
+          },
+          "nodeIndex": "DimNatureza",
+          "nodeLineageTag": "66830ece-2702-5dbc-9f0d-cfac25aa0e4e",
+          "size": {
+            "height": 160,
+            "width": 225
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 650,
+            "y": 20
+          },
+          "nodeIndex": "DimSeveridade",
+          "nodeLineageTag": "2479fcc9-af43-53f9-9a3c-634c2f3384cb",
+          "size": {
+            "height": 185,
+            "width": 225
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 20,
+            "y": 375
+          },
+          "nodeIndex": "DimRegiao",
+          "nodeLineageTag": "03b99542-e871-5533-bd40-e8d36425ab0b",
+          "size": {
+            "height": 155,
+            "width": 225
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 650,
+            "y": 365
+          },
+          "nodeIndex": "DimAtaque",
+          "nodeLineageTag": "9c321968-4a67-5276-aa56-86ddf9034ad3",
+          "size": {
+            "height": 160,
+            "width": 225
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 940,
+            "y": 20
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "0c55238f-d903-5980-8b05-7d448527b0fb",
+          "size": {
+            "height": 390,
+            "width": 225
+          },
+          "zIndex": 6
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 68,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

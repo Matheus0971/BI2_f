@@ -1,0 +1,93 @@
+table Medidas
+	lineageTag: 0c55238f-d903-5980-8b05-7d448527b0fb
+
+	measure 'Registros visíveis' = DISTINCTCOUNT(FatoRegistros[ID do registro])
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 42b26e90-aca6-586b-9413-b34c7a962c40
+
+	measure Incidentes = SUM(FatoRegistros[IndicadorIncidente])
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 43eb1900-8478-5d34-b85c-194085d884a9
+
+	measure 'Incidentes com dano' = SUM(FatoRegistros[IndicadorDano])
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 392c3eba-055d-549e-a0cd-93972866851b
+
+	measure 'Incidentes a tipificar' = SUM(FatoRegistros[IndicadorSemTipo])
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: c8742bd1-6525-51db-82d4-cd217530df3d
+
+	measure 'Incidentes a validar' = SUM(FatoRegistros[IndicadorValidacao])
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: d47f9249-33aa-56fd-9fd0-687aab603664
+
+	measure 'Taxa de dano' =
+			
+			DIVIDE(
+			    CALCULATE([Incidentes com dano], ALL(FatoRegistros[Dano confirmado])),
+			    CALCULATE([Incidentes], ALL(FatoRegistros[Dano confirmado]))
+			)
+		formatString: 0.0%
+		displayFolder: Indicadores
+		lineageTag: 04f30ab0-c8a1-5226-a0fe-ed6c6deaa00c
+
+	measure 'Danos por severidade' =
+			
+			DIVIDE([Incidentes com dano], CALCULATE([Incidentes com dano], ALL(DimSeveridade)))
+		formatString: 0.0%
+		displayFolder: Participações
+		lineageTag: 3527e3db-7e0a-5b60-97c7-82415f1276d1
+
+	measure 'Danos por tipo' =
+			
+			DIVIDE([Incidentes com dano], CALCULATE([Incidentes com dano], ALL(DimAtaque)))
+		formatString: 0.0%
+		displayFolder: Participações
+		lineageTag: 4ea71075-98be-5d64-bb22-56c9e4931dfe
+
+	measure 'Revisões por região' =
+			
+			DIVIDE([Incidentes a validar], CALCULATE([Incidentes a validar], ALL(DimRegiao)))
+		formatString: 0.0%
+		displayFolder: Participações
+		lineageTag: e24e84b2-6dbf-5ca9-9b1f-f4c5b008c07e
+
+	measure 'Incidentes YTD' =
+			
+			CALCULATE([Incidentes], DATESYTD(Calendario[Data]))
+		formatString: #,0
+		displayFolder: Tempo
+		lineageTag: ca46778d-42c5-559e-850f-037ee09a8b61
+
+	measure 'Incidentes MTD' =
+			
+			CALCULATE([Incidentes], DATESMTD(Calendario[Data]))
+		formatString: #,0
+		displayFolder: Tempo
+		lineageTag: 2cb838c2-1373-568c-ad16-ed7e8646b612
+
+	measure 'Incidentes no mês anterior' =
+			
+			CALCULATE([Incidentes], DATEADD(Calendario[Data], -1, MONTH))
+		formatString: #,0
+		displayFolder: Tempo
+		lineageTag: b7ea04b6-3501-54df-b72e-805a5733903f
+
+	column Auxiliar
+		dataType: int64
+		isHidden
+		lineageTag: 1f79fb1e-75dd-581f-b35f-d12a7ea506ac
+		summarizeBy: none
+		sourceColumn: Auxiliar
+
+	partition Medidas = m
+		mode: import
+		source = #table(type table [Auxiliar = Int64.Type], {{0}})
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,7 @@
+role RespostaOperacional
+	modelPermission: read
+
+	tablePermission DimNatureza = DimNatureza[Código] IN {"incident", "vulnerability"}
+
+	annotation PBI_Id = aa0af93656a7497fa7df9998018863db
+

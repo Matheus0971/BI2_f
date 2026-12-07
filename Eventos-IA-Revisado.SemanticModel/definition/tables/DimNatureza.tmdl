@@ -1,0 +1,36 @@
+table DimNatureza
+	lineageTag: 66830ece-2702-5dbc-9f0d-cfac25aa0e4e
+
+	column NaturezaID
+		dataType: int64
+		isHidden
+		lineageTag: 9efb4891-04bd-579a-acce-619de508b8c3
+		summarizeBy: none
+		sourceColumn: NaturezaID
+
+	column Código
+		dataType: string
+		lineageTag: 81d0cb29-7b49-5cfc-b2ee-cc0ff0b16f60
+		summarizeBy: none
+		sourceColumn: Código
+
+	column Natureza
+		dataType: string
+		lineageTag: d8854c04-4ce9-556b-83cd-0c377b2ae1c2
+		summarizeBy: none
+		sourceColumn: Natureza
+
+	partition DimNatureza = m
+		mode: import
+		source =
+				let
+				    Unicos = Table.Distinct(Table.SelectColumns(BaseEventos, {"incident_kind"})),
+				    Ordenada = Table.Sort(Unicos, {{"incident_kind", Order.Ascending}}),
+				    Chaves = Table.AddIndexColumn(Ordenada, "NaturezaID", 1, 1, Int64.Type),
+				    Nomes = Table.RenameColumns(Chaves, {{"incident_kind", "Código"}}),
+				    Rotulos = Table.AddColumn(Nomes, "Natureza", each if [Código] = "incident" then "Incidente" else if [Código] = "vulnerability" then "Vulnerabilidade" else if [Código] = "research" then "Pesquisa" else if [Código] = "report" then "Relatório" else if [Código] = "policy" then "Política" else [Código], type text)
+				in
+				    Rotulos
+
+	annotation PBI_ResultType = Table
+

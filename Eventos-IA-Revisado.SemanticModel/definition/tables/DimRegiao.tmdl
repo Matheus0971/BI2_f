@@ -1,0 +1,29 @@
+table DimRegiao
+	lineageTag: 03b99542-e871-5533-bd40-e8d36425ab0b
+
+	column RegiaoID
+		dataType: int64
+		isHidden
+		lineageTag: 8af9dae8-f8d0-509c-9b7d-5e467a89eac9
+		summarizeBy: none
+		sourceColumn: RegiaoID
+
+	column Abrangência
+		dataType: string
+		lineageTag: fc53e312-adb6-580a-8920-063790a15f3e
+		summarizeBy: none
+		sourceColumn: Abrangência
+
+	partition DimRegiao = m
+		mode: import
+		source =
+				let
+				    Unicos = Table.Distinct(Table.SelectColumns(BaseEventos, {"region"})),
+				    Ordenada = Table.Sort(Unicos, {{"region", Order.Ascending}}),
+				    Chaves = Table.AddIndexColumn(Ordenada, "RegiaoID", 1, 1, Int64.Type),
+				    Nomes = Table.RenameColumns(Chaves, {{"region", "Abrangência"}})
+				in
+				    Nomes
+
+	annotation PBI_ResultType = Table
+
