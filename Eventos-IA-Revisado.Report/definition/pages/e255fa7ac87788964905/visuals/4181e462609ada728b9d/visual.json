@@ -1,20 +1,50 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "4181e462609ada728b9d",
   "position": {
-    "x": 268,
-    "y": 199,
-    "z": 5,
-    "height": 100,
-    "width": 240,
-    "tabOrder": 5
+    "x": 16,
+    "y": 108,
+    "z": 1,
+    "width": 760,
+    "height": 240,
+    "tabOrder": 1
   },
   "visual": {
-    "visualType": "card",
+    "visualType": "tableEx",
     "query": {
       "queryState": {
         "Values": {
           "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KRs"
+                    }
+                  },
+                  "Property": "KR"
+                }
+              },
+              "queryRef": "KRs.KR",
+              "nativeQueryRef": "KR",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KRs"
+                    }
+                  },
+                  "Property": "Meta"
+                }
+              },
+              "queryRef": "KRs.Meta",
+              "nativeQueryRef": "Meta",
+              "active": true
+            },
             {
               "field": {
                 "Measure": {
@@ -23,61 +53,63 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Incidentes com dano"
+                  "Property": "Valor atual (YTD)"
                 }
               },
-              "queryRef": "Medidas.Incidentes com dano",
-              "nativeQueryRef": "Incidentes com dano"
+              "queryRef": "Medidas.Valor atual (YTD)",
+              "nativeQueryRef": "Valor atual (YTD)",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Valor anterior (YTD)"
+                }
+              },
+              "queryRef": "Medidas.Valor anterior (YTD)",
+              "nativeQueryRef": "Valor anterior (YTD)",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Variação % (YTD)"
+                }
+              },
+              "queryRef": "Medidas.Variação % (YTD)",
+              "nativeQueryRef": "Variação % (YTD)",
+              "active": true
             }
           ]
         }
-      }
-    },
-    "objects": {
-      "categoryLabels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "labels": [
-        {
-          "properties": {
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#B45226'"
-                    }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "KRs"
                   }
-                }
+                },
+                "Property": "KR"
               }
             },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "29D"
-                }
-              }
-            }
+            "direction": "Ascending"
           }
-        }
-      ]
+        ]
+      }
     },
     "visualContainerObjects": {
       "title": [
@@ -93,7 +125,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Incidentes com dano'"
+                  "Value": "'KRs de resultado: 2026 vs. mesmo período de 2025'"
                 }
               }
             },
@@ -102,7 +134,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#B45226'"
+                      "Value": "'#142F46'"
                     }
                   }
                 }
@@ -157,24 +189,56 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "cff4dda23a9f260b6922",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Medidas"
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#142F46'"
+                    }
+                  }
+                }
               }
             },
-            "Property": "Incidentes com dano"
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E4EFF0'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
           }
-        },
-        "type": "Advanced"
-      }
-    ]
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

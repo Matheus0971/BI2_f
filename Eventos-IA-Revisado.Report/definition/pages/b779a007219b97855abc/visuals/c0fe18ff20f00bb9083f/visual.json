@@ -38,11 +38,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Incidentes"
+                  "Property": "Ataques"
                 }
               },
-              "queryRef": "Medidas.Incidentes",
-              "nativeQueryRef": "Incidentes",
+              "queryRef": "Medidas.Ataques",
+              "nativeQueryRef": "Ataques",
               "active": true
             },
             {
@@ -53,11 +53,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Incidentes MTD"
+                  "Property": "Ataques graves"
                 }
               },
-              "queryRef": "Medidas.Incidentes MTD",
-              "nativeQueryRef": "Incidentes MTD",
+              "queryRef": "Medidas.Ataques graves",
+              "nativeQueryRef": "Ataques graves",
               "active": true
             },
             {
@@ -68,11 +68,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Incidentes YTD"
+                  "Property": "Ataques com dano"
                 }
               },
-              "queryRef": "Medidas.Incidentes YTD",
-              "nativeQueryRef": "Incidentes YTD",
+              "queryRef": "Medidas.Ataques com dano",
+              "nativeQueryRef": "Ataques com dano",
               "active": true
             },
             {
@@ -83,11 +83,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Incidentes no mês anterior"
+                  "Property": "Incidentes a validar"
                 }
               },
-              "queryRef": "Medidas.Incidentes no mês anterior",
-              "nativeQueryRef": "Incidentes no mês anterior",
+              "queryRef": "Medidas.Incidentes a validar",
+              "nativeQueryRef": "Incidentes a validar",
               "active": true
             }
           ]
@@ -125,7 +125,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Incidentes por mês e acumulados'"
+                  "Value": "'Ataques por mês e fila de revisão'"
                 }
               }
             },

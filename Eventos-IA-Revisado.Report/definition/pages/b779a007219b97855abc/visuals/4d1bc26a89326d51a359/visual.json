@@ -10,10 +10,10 @@
     "tabOrder": 4
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
@@ -29,6 +29,24 @@
               "queryRef": "DimSeveridade.Severidade",
               "nativeQueryRef": "Severidade",
               "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Ataques"
+                }
+              },
+              "queryRef": "Medidas.Ataques",
+              "nativeQueryRef": "Ataques"
             },
             {
               "field": {
@@ -38,60 +56,31 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Incidentes com dano"
+                  "Property": "Ataques com dano"
                 }
               },
-              "queryRef": "Medidas.Incidentes com dano",
-              "nativeQueryRef": "Incidentes com dano",
-              "active": true
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Danos por severidade"
-                }
-              },
-              "queryRef": "Medidas.Danos por severidade",
-              "nativeQueryRef": "Danos por severidade",
-              "active": true
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Incidentes a tipificar"
-                }
-              },
-              "queryRef": "Medidas.Incidentes a tipificar",
-              "nativeQueryRef": "Incidentes a tipificar",
-              "active": true
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Incidentes a validar"
-                }
-              },
-              "queryRef": "Medidas.Incidentes a validar",
-              "nativeQueryRef": "Incidentes a validar",
-              "active": true
+              "queryRef": "Medidas.Ataques com dano",
+              "nativeQueryRef": "Ataques com dano"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimSeveridade"
+                  }
+                },
+                "Property": "Severidade"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "visualContainerObjects": {
@@ -108,7 +97,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Danos e pendências por severidade'"
+                  "Value": "'Ataques e dano por severidade'"
                 }
               }
             },
@@ -172,43 +161,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
-    "objects": {
-      "columnHeaders": [
-        {
-          "properties": {
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#142F46'"
-                    }
-                  }
-                }
-              }
-            },
-            "backColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#E4EFF0'"
-                    }
-                  }
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ]
-    }
+    "drillFilterOtherVisuals": true
   }
 }

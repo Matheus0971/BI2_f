@@ -11,7 +11,7 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]
 
-annotation PBI_QueryOrder = ["CaminhoCSV", "BaseEventos", "FatoRegistros", "DimNatureza", "DimSeveridade", "DimRegiao", "DimAtaque", "Calendario", "Medidas"]
+annotation PBI_QueryOrder = ["CaminhoCSV", "BaseEventos", "FatoRegistros", "DimNatureza", "DimSeveridade", "DimRegiao", "DimAtaque", "Calendario", "KRs", "Medidas"]
 
 ref table FatoRegistros
 ref table DimNatureza
@@ -19,6 +19,7 @@ ref table DimSeveridade
 ref table DimRegiao
 ref table DimAtaque
 ref table Calendario
+ref table KRs
 ref table Medidas
 
 ref role RespostaOperacional

@@ -98,6 +98,19 @@
             "width": 225
           },
           "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 940,
+            "y": 430
+          },
+          "nodeIndex": "KRs",
+          "nodeLineageTag": "2dbd6ed5-5da5-475d-9732-894b85149561",
+          "size": {
+            "height": 120,
+            "width": 225
+          },
+          "zIndex": 7
         }
       ],
       "name": "Todas as tabelas",

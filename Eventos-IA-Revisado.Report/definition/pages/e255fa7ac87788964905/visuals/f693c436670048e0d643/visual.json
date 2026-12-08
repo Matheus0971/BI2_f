@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Incidentes de IA  |  Visão executiva",
+                    "value": "Ataques de IA | Objetivo e KRs",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "24pt",
@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Qual é o impacto observado e quantos incidentes ainda precisam de revisão?",
+                    "value": "A pergunta é se os ataques de IA estão diminuindo. A hipótese é que sim, com mais barreiras. Os KRs medem volume, gravidade e dano. Série: dez/2024 a 9/10/2026.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",

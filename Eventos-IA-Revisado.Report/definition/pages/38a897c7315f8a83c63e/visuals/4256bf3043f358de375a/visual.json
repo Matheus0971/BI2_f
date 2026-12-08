@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Metas  |  Revisão dos incidentes",
+                    "value": "OKRs operacionais | Qualidade da triagem",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "24pt",
@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Cada cartão mostra as pendências atuais do grupo inicial. O limite e o prazo aparecem acima do valor. As metas são propostas para o projeto.",
+                    "value": "Cada cartão mostra as pendências atuais do grupo inicial, com limite e prazo acima do valor. A triagem em dia deixa os KRs de resultado mais confiáveis.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",

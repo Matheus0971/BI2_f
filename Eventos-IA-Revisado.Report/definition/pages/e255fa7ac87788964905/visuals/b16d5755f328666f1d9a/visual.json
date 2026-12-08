@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "b16d5755f328666f1d9a",
   "position": {
-    "x": 16,
-    "y": 199,
-    "z": 4,
-    "height": 100,
-    "width": 240,
-    "tabOrder": 4
+    "x": 792,
+    "y": 108,
+    "z": 2,
+    "height": 112,
+    "width": 472,
+    "tabOrder": 2
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Incidentes"
+                  "Property": "Incidentes a validar"
                 }
               },
-              "queryRef": "Medidas.Incidentes",
-              "nativeQueryRef": "Incidentes"
+              "queryRef": "Medidas.Incidentes a validar",
+              "nativeQueryRef": "Incidentes a validar"
             }
           ]
         }
@@ -55,7 +55,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#08766F'"
+                      "Value": "'#B45226'"
                     }
                   }
                 }
@@ -71,7 +71,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "29D"
+                  "Value": "32D"
                 }
               }
             }
@@ -93,7 +93,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Incidentes'"
+                  "Value": "'KPI operacional | Fila a validar'"
                 }
               }
             },
@@ -102,7 +102,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#08766F'"
+                      "Value": "'#B45226'"
                     }
                   }
                 }
@@ -158,23 +158,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "fe3bb57dd3cb0f07c86d",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Medidas"
-              }
-            },
-            "Property": "Incidentes"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

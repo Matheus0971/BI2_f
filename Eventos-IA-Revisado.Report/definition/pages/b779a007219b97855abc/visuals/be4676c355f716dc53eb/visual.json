@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Triagem  |  Prioridades de revisão",
+                    "value": "Diagnóstico | Onde estão os ataques",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "24pt",
@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Localize a concentração de danos e de evidências a validar. As participações usam o total do recorte, retirando o filtro da dimensão da linha.",
+                    "value": "Os KRs mostram o resultado. Esta página abre os ataques por severidade, tipo e mês, e mostra a fila de revisão por abrangência. Os percentuais usam o total do recorte.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",

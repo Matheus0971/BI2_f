@@ -23,11 +23,11 @@
                       "Entity": "DimAtaque"
                     }
                   },
-                  "Property": "Código"
+                  "Property": "Tipo de ataque"
                 }
               },
-              "queryRef": "DimAtaque.Código",
-              "nativeQueryRef": "Código",
+              "queryRef": "DimAtaque.Tipo de ataque",
+              "nativeQueryRef": "Tipo de ataque",
               "active": true
             },
             {
@@ -38,11 +38,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Incidentes com dano"
+                  "Property": "Ataques com dano"
                 }
               },
-              "queryRef": "Medidas.Incidentes com dano",
-              "nativeQueryRef": "Incidentes com dano",
+              "queryRef": "Medidas.Ataques com dano",
+              "nativeQueryRef": "Ataques com dano",
               "active": true
             },
             {
@@ -73,7 +73,7 @@
                     "Entity": "Medidas"
                   }
                 },
-                "Property": "Incidentes com dano"
+                "Property": "Ataques com dano"
               }
             },
             "direction": "Descending"
@@ -95,7 +95,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tipos com maior participação nos danos'"
+                  "Value": "'Tipos com mais ataques com dano'"
                 }
               }
             },

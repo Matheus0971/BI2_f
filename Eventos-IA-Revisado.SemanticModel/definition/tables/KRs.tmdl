@@ -1,0 +1,20 @@
+table KRs
+	lineageTag: 2dbd6ed5-5da5-475d-9732-894b85149561
+
+	column KR
+		dataType: string
+		lineageTag: 41b5828b-5624-4a02-a97f-a040a9a376ce
+		summarizeBy: none
+		sourceColumn: KR
+
+	column Meta
+		dataType: string
+		lineageTag: 0a749bb5-2821-4833-a7ff-eb91f88fa35c
+		summarizeBy: none
+		sourceColumn: Meta
+
+	partition KRs = m
+		mode: import
+		source = #table(type table [KR = text, Meta = text], {{"KR1 - Ataques totais", "Queda"}, {"KR2 - Ataques graves", "Queda"}, {"KR3 - Ataques com dano", "Queda"}})
+
+	annotation PBI_ResultType = Table

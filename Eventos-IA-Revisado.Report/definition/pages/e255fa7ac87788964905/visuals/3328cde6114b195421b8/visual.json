@@ -3,14 +3,14 @@
   "name": "3328cde6114b195421b8",
   "position": {
     "x": 16,
-    "y": 313,
-    "z": 9,
-    "width": 754,
-    "height": 405,
-    "tabOrder": 9
+    "y": 364,
+    "z": 4,
+    "width": 1248,
+    "height": 300,
+    "tabOrder": 4
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,11 @@
                       "Entity": "Calendario"
                     }
                   },
-                  "Property": "Mês e ano"
+                  "Property": "Ano"
                 }
               },
-              "queryRef": "Calendario.Mês e ano",
-              "nativeQueryRef": "Mês e ano",
+              "queryRef": "Calendario.Ano",
+              "nativeQueryRef": "Ano",
               "active": true
             }
           ]
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Incidentes"
+                  "Property": "Ataques"
                 }
               },
-              "queryRef": "Medidas.Incidentes",
-              "nativeQueryRef": "Incidentes"
+              "queryRef": "Medidas.Ataques",
+              "nativeQueryRef": "Ataques"
             },
             {
               "field": {
@@ -56,11 +56,25 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Incidentes com dano"
+                  "Property": "Ataques graves"
                 }
               },
-              "queryRef": "Medidas.Incidentes com dano",
-              "nativeQueryRef": "Incidentes com dano"
+              "queryRef": "Medidas.Ataques graves",
+              "nativeQueryRef": "Ataques graves"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Ataques com dano"
+                }
+              },
+              "queryRef": "Medidas.Ataques com dano",
+              "nativeQueryRef": "Ataques com dano"
             }
           ]
         }
@@ -75,7 +89,7 @@
                     "Entity": "Calendario"
                   }
                 },
-                "Property": "Mês e ano"
+                "Property": "Ano"
               }
             },
             "direction": "Ascending"
@@ -97,7 +111,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Incidentes e danos confirmados por mês'"
+                  "Value": "'Ataques por ano (2026 até 9/10)'"
                 }
               }
             },
@@ -161,6 +175,21 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }
